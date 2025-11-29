@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login-form</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="card" role="region" aria-label="Login form">
+      <header class="card-head">
+        <div class="logo">SciNeon</div>
+        <h1>Sign in</h1>
+        <p class="subtitle">Secure access — modern, minimal & responsive</p>
+      </header>
+
+      <form id="loginForm" class="form" novalidate>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="username" required />
+          <span class="error" id="emailError" aria-live="polite"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <div class="password-wrapper">
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" />
+            <button type="button" class="toggle" id="togglePwd" aria-label="Show password">👁</button>
+          </div>
+          <span class="error" id="pwdError" aria-live="polite"></span>
+        </label>
+
+        <div class="row between">
+          <label class="checkbox">
+            <input id="remember" name="remember" type="checkbox"/>
+            <span>Remember me</span>
+          </label>
+          <a class="link" href="#">Forgot?</a>
+        </div>
+
+        <button class="btn primary" type="submit">Sign In</button>
+      </form>
+
+      <footer class="card-foot">
+        <small>Don't have an account? <a class="link" href="#">Create one</a></small>
+      </footer>
+    </section>
+
+    <div class="decor" aria-hidden="true">
+      <!-- simple decorative SVG (neon/atomic feel) -->
+      <svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#6ef" />
+            <stop offset="1" stop-color="#8ff" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#g)" stroke-opacity="0.12" stroke-width="2">
+          <circle cx="80" cy="40" r="28"/>
+          <circle cx="200" cy="70" r="42"/>
+          <circle cx="450" cy="40" r="34"/>
+          <path d="M100 160 C200 20, 400 220, 520 60" />
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
